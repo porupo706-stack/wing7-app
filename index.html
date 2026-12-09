@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ระบบจัดการคลังพัสดุ</title>
+<title>ระบบจัดการคลังพัสดุ กองบิน ๗</title>
 <style>
   html,body{margin:0;height:100%;background:#fff}
   iframe{border:0;width:100%;height:100%}
@@ -16,6 +16,15 @@
   const BASE = "https://script.google.com/macros/s/AKfycbwQaSGrBQ1Ahvuixst--f-tc_eIYzQcC79nc_-rotDr6T_WKnXBbFVQHDE_FoD-9l3W/exec";
   // ส่งพารามิเตอร์ ?id=... ต่อไปให้ระบบ เพื่อให้ QR Code ทำงานเหมือนเดิม
   document.getElementById('app').src = BASE + location.search;
+
+  // รับชื่อหน้าจากระบบ (Apps Script) ไปแสดงเป็นชื่อแท็บ รับเฉพาะข้อความจากโดเมนของ Google เท่านั้น
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|google\.com)$/.test(e.origin || '')) return;
+    var d = e.data;
+    if (d && d.type === 'gas-title' && typeof d.title === 'string' && d.title.trim()) {
+      document.title = d.title.trim().slice(0, 100);
+    }
+  });
 </script>
 </body>
 </html>
